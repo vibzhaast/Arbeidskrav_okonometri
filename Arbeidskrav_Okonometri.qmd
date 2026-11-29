@@ -1,11 +1,35 @@
 ---
-title: "Arbeidskrav_Okonometri"
-format: html
-editor: visual
+title: "Arbeidskrav Økonometri høsten 2026"
+subtitle: "Gruppe 1"
+author:
+  - name: Vibecke Hastø
+    affiliation: HVL
+  - name: Katrine Bårdsen
+    affiliation: HVL
+  - name: Daraf Jumal
+    affiliation: HVL
+papersize: a4
+lang: nb
+format:
+  typst: default
+  html: default
+editor: source
+editor_options:
+  chunk_output_type: console
+  markdown:
+    wrap: 72
+    canonical: true
+abstract: |
+  Replikering av noen av @fitjar2025 sine analyser på et noe utvidet datasett.
+execute:
+  echo: true
+  eval: true
 bibliography: references.bib
+csl: apa-no-ampersand.csl
 ---
 
 ```{r}
+#| label: setup
 #| message: false
 library(tidyverse)
 library(modelr)
@@ -24,19 +48,55 @@ load(file = 'eu0823.RData', verbose = TRUE)
 
 **Oppgave 1**
 
-@fitjar2025 undersøker om offentlige investeringer i forskning og utvikling (FoU) bidrar til å redusere eller forsterke økonomiske forskjeller mellom europeiske regioner.
+@fitjar2025 undersøker om offentlige investeringer i forskning og
+utvikling (FoU) bidrar til å redusere eller forsterke økonomiske
+forskjeller mellom europeiske regioner.
 
-Studien bygger på data fra Eurostat for 200 europeiske NUTS2-regioner i perioden 2009–2018. Fitjar sammenligner offentlige og private FoU-investeringer og undersøker hvordan disse fordeler seg mellom regioner med ulik økonomisk utvikling.
+Studien bygger på data fra Eurostat for 200 europeiske NUTS2-regioner i
+perioden 2009–2018. Fitjar sammenligner offentlige og private
+FoU-investeringer og undersøker hvordan disse fordeler seg mellom
+regioner med ulik økonomisk utvikling.
 
-Hovedproblemstillingen er om offentlig FoU-finansiering bidrar til regional utjevning, eller om midlene i større grad går til allerede økonomisk sterke regioner.
+Hovedproblemstillingen er om offentlig FoU-finansiering bidrar til
+regional utjevning, eller om midlene i større grad går til allerede
+økonomisk sterke regioner.
 
-Funnene viser at offentlige FoU-investeringer i stor grad konsentreres i regioner med høy økonomisk aktivitet, god tilgang på kompetanse og sterke forskningsmiljøer. Studien finner noe beta-konvergens, som betyr at regioner med lave FoU-investeringer i utgangspunktet har høyere vekst enn regioner med høye FoU-investeringer. Samtidig finner Fitjar ingen sigma-konvergens for offentlige FoU-investeringer, noe som betyr at de samlede regionale forskjellene ikke blir mindre. For private FoU-investeringer finner han derimot tegn til både beta- og sigma-konvergens.
+Funnene viser at offentlige FoU-investeringer i stor grad konsentreres i
+regioner med høy økonomisk aktivitet, god tilgang på kompetanse og
+sterke forskningsmiljøer. Studien finner noe beta-konvergens, som betyr
+at regioner med lave FoU-investeringer i utgangspunktet har høyere vekst
+enn regioner med høye FoU-investeringer. Samtidig finner Fitjar ingen
+sigma-konvergens for offentlige FoU-investeringer, noe som betyr at de
+samlede regionale forskjellene ikke blir mindre. For private
+FoU-investeringer finner han derimot tegn til både beta- og
+sigma-konvergens.
 
-Konklusjonen er at offentlig FoU-finansiering ikke nødvendigvis bidrar til å redusere regionale forskjeller, men kan være med på å opprettholde eller forsterke dem.
+Konklusjonen er at offentlig FoU-finansiering ikke nødvendigvis bidrar
+til å redusere regionale forskjeller, men kan være med på å opprettholde
+eller forsterke dem.
 
 **Oppgave 2**
 
-NUTS er en forkortelse for "Nomenclature des Unitès Territoriales Statistiques". Oversatt på norsk blir det Nomenklatur for statistiske rettitorielle enheter. NUTS er en hierarkisk standard utviklet av EUs stistikkbyrå Eurostat for å dele inn land i regionale enheter for statistiske formål [@nutscla]. Hoverdformålet er å sikre at regionalstatistikk som blant annet FoU-investeringer, arbeidsledighet og BNP er harmonisert og sammenlignbar på tvers av europeiske land [@overview]. NUTS systemet er er delt inn i tre hovednivåer basert på befolkningsstørrelse. NUTS 1 er store sosioøkonomiske regioner, og har typisk befolkning på 3 til 7 millioner. NUTS 2 er det viktigste nivået for EUs regionalpolitikk og strukturfond, og har typsisk mellom 800.000 til 3 millioner innbyggere. NUTS 3 er mindre regioner og har typisk befolkning på 150.000 og 800.000 [@principl; @overview]. Under NUTS 3 ligger LAU-nivået det refererer til kommuner og regnes ikke som en del av NUTS. I denne oppgaven bruker vi datasettet eu0823, det dekker 196 NUTS 2 regioner fordelt på 17 land i perioden 2008 til 2023. Det er NUTS 2 som brukes ettersom det er grunnlaget for EUs regionalpolitikk og det er det nivået eurostat har best datateknink. NUTS 2 er det mest brukte nivået i praksis fordi det gir den beste balansen mellom regional detaljgrad og sammenlignbar størrelse på tvers av land i Europa.
+NUTS er en forkortelse for "Nomenclature des Unitès Territoriales
+Statistiques". Oversatt på norsk blir det Nomenklatur for statistiske
+territorielle enheter. NUTS er en hierarkisk standard utviklet av EUs
+stistikkbyrå Eurostat for å dele inn land i regionale enheter for
+statistiske formål [@nutscla]. Hoverdformålet er å sikre at
+regionalstatistikk som blant annet FoU-investeringer, arbeidsledighet og
+BNP er harmonisert og sammenlignbar på tvers av europeiske land
+[@overview]. NUTS systemet er er delt inn i tre hovednivåer basert på
+befolkningsstørrelse. NUTS 1 er store sosioøkonomiske regioner, og har
+typisk befolkning på 3 til 7 millioner. NUTS 2 er det viktigste nivået
+for EUs regionalpolitikk og strukturfond, og har typsisk mellom 800.000
+til 3 millioner innbyggere. NUTS 3 er mindre regioner og har typisk
+befolkning på 150.000 og 800.000 [@principl; @overview]. Under NUTS 3
+ligger LAU-nivået. Det refererer til kommuner og regnes ikke som en del
+av NUTS. I denne oppgaven bruker vi datasettet eu0823, det dekker 196
+NUTS 2 regioner fordelt på 17 land i perioden 2008 til 2023. Det er NUTS
+2 som brukes ettersom det er grunnlaget for EUs regionalpolitikk og det
+er det nivået eurostat har mest datamateriale for. NUTS 2 er det mest
+brukte nivået i praksis fordi det gir den beste balansen mellom regional
+detaljgrad og sammenlignbar størrelse på tvers av land i Europa.
 
 **Oppgave 3**
 
@@ -52,22 +112,43 @@ eu0823 |>
   select(pub_RD, priv_RD, Capital, GDP_log, Manuf, Density_log, edu) |>
   st(out = "return", digits = 3) |>
   flextable() |>
-  autofit()
+  #autofit()
+  fit_to_width(max_width = 5.5)
 ```
 
-Datamaterialet vårt ligner @fitjar2025, men det er ikke identisk. Vi har 3136 observasjoner mot 2000 i originalartikkelen, så utvalget omfatter trolig flere regioner eller år. BNP per innbygger (GDP_log) er nesten identisk med originalen, med samme gjennomsnitt (-0.084) og standardavvik (0.255). Befolkningstetthet (Density_log) har omtrent samme nivå og spredning (4.85 mot 4.72). Hovedstadsregion (Capital) og utdanningsnivå (edu) har også nesten likt gjennomsnitt, men utdanningsnivået varierer mer hos oss (-20.2 til 26.8 mot -10.8 til 18.9), noe som passer med at utvalget er større. Offentlig FoU (pub_RD) og privat FoU (priv_RD) er oppgitt uten log-transformasjon og har derfor høyere verdier enn i artikkelen. Industrisysselsetting (Manuf) har et gjennomsnitt nær Fitjars (16.5 mot 17.7), men maksimum på 116. En andel kan ikke være over 100 % og dataene viser at variabelen i vårt datasett ser ut til å måle antall sysselsatte i industrien, ikke andelen av sysselsettingen som hos Fitjar. F.eks. Lombardia verdier rundet 110-116 i alle år, mens Burgenland ligger rundt 2. Variabelen følger dermed regionens størrelse og er ikke direkte sammenlignbar med originalartikkelen. Samlet sett er datamaterialet godt sammenlignbart med originalartikkelens, men vi har noe større spredning og flere ekstreme verdier.
+Datamaterialet vårt ligner @fitjar2025, men det er ikke identisk. Vi har
+3136 observasjoner mot 2000 i originalartikkelen, så utvalget omfatter
+trolig flere regioner eller år. BNP per innbygger (GDP_log) er nesten
+identisk med originalen, med samme gjennomsnitt (-0.084) og
+standardavvik (0.255). Befolkningstetthet (Density_log) har omtrent
+samme nivå og spredning (4.85 mot 4.72). Hovedstadsregion (Capital) og
+utdanningsnivå (edu) har også nesten likt gjennomsnitt, men
+utdanningsnivået varierer mer hos oss (-20.2 til 26.8 mot -10.8 til
+18.9), noe som passer med at utvalget er større. Offentlig FoU (pub_RD)
+og privat FoU (priv_RD) er oppgitt uten log-transformasjon og har derfor
+høyere verdier enn i artikkelen. Industrisysselsetting (Manuf) har et
+gjennomsnitt nær Fitjars (16.5 mot 17.7), men maksimum på 116. En andel
+kan ikke være over 100 % og dataene viser at variabelen i vårt datasett
+ser ut til å måle antall sysselsatte i industrien, ikke andelen av
+sysselsettingen som hos Fitjar. F.eks. Lombardia verdier rundet 110-116
+i alle år, mens Burgenland ligger rundt 2 (*her var det en feil i
+dataene som ble rettet etter at dere hadde levert*). Variabelen følger
+dermed regionens størrelse og er ikke direkte sammenlignbar med
+originalartikkelen. Samlet sett er datamaterialet godt sammenlignbart
+med originalartikkelens, men vi har noe større spredning og flere
+ekstreme verdier.
 
 **Oppgave 4**
 
-Korrelasjonsmatrise 2009
+I @lst-corr-mat er vi r-kode for å generere korrelasjonsmatrise for
+2009. Resultatet er vist i @tbl-cor-matrix-2009.
 
 ```{r}
-#| label: tbl-cor-matrix-2009
-#| tbl-cap: "Korrelasjonsmatrise for variablene for 2009"
-
+#| lst-label: lst-corr-mat
+#| lst-cap: Kode for å generere korrelasjonsmatrise.
 library(rstatix)
 
-eu0823 |>
+corr_mat_09 <- eu0823 |>
   filter(time == 2009) |>
   mutate(
     GDP_log     = log(GDP),
@@ -75,12 +156,41 @@ eu0823 |>
   ) |>
   select(pub_RD, priv_RD, Capital, GDP_log, Manuf, Density_log, edu) |>
   cor_mat() |>
-  pull_lower_triangle(diagonal = TRUE) |>
-  flextable() |>
-  autofit()
+  pull_lower_triangle(diagonal = TRUE) 
 ```
 
-Korrelasjonsmatrisen vår for 2009 samsvarer godt med tabell A.5 i @fitjar2025 for alle variablene unntatt industrisysselsetting (Manuf). Fitjars tabell har i tillegg to vekstvariabler for FoU, som ikke finnes i vår tabell. Korrelasjonen mellom offentlig FoU (pub_RD) og privat FoU (priv_RD) er 0.50 hos oss og 0.52 i artikkelen. Hovedstadsregionen (Capital) og BNP per innbygger (GDP_log) korrelerer 0.66 mot 0.65 og hovedstadregion og befolkningstetthet (Density_log) korrelerer 0.45 i begge tabellene. Også korrelasjonene mellom offentlig FoU og utdanningsnivå (edu) og mellom privat FoU og utdanningsnivå er nesten identiske. De fleste andre korrelasjoner avviker med under 0.07 og utdanningsnivå korrelerer noe svakere med de andre variablene hos oss enn i artikkelen. Industrisysselsetting skiller seg derimot klart ut. I Fitjar er den negativt korrelert med offentlig FoU (-0.44), hovedstadsregion (-0.30), BNP (-0.16), befolkningstetthet (-0.09) og utdanningsnivå (-0.15). Hos oss er de samme korrelasjonene omtrent null eller positive (-0.005, 0.001, 0.22, 0.31 og 0.16). Dette henger sammen med at industrisysselsetting i vårt datasett måler antall sysselsatte og ikke andel, slik vi så i den deskriptive statistikken. Store regioner har flere industriarbeidere og er ofte tettere befolket og rikere, noe som gir positive korrelasjoner der Fitjar finner negative. Samlet sett ser dataene ut til å samsvare godt med originalartikkelen, men industrisysselsetting er ikke direkte sammenlignbar.
+```{r}
+#| label: tbl-cor-matrix-2009
+#| tbl-cap: "Korrelasjonsmatrise for variablene for 2009"
+corr_mat_09 |> 
+  flextable() |>
+  #autofit()
+  fit_to_width(max_width = 5.5)
+```
+
+Korrelasjonsmatrisen vår for 2009 gjengitt i @tbl-cor-matrix-2009
+samsvarer godt med tabell A.5 i @fitjar2025 for alle variablene unntatt
+industrisysselsetting (Manuf). Fitjars tabell har i tillegg to
+vekstvariabler for FoU, som ikke finnes i vår tabell. Korrelasjonen
+mellom offentlig FoU (pub_RD) og privat FoU (priv_RD) er 0.50 hos oss og
+0.52 i artikkelen. Hovedstadsregionen (Capital) og BNP per innbygger
+(GDP_log) korrelerer 0.66 mot 0.65 og hovedstadregion og
+befolkningstetthet (Density_log) korrelerer 0.45 i begge tabellene. Også
+korrelasjonene mellom offentlig FoU og utdanningsnivå (edu) og mellom
+privat FoU og utdanningsnivå er nesten identiske. De fleste andre
+korrelasjoner avviker med under 0.07 og utdanningsnivå korrelerer noe
+svakere med de andre variablene hos oss enn i artikkelen.
+Industrisysselsetting skiller seg derimot klart ut. I Fitjar er den
+negativt korrelert med offentlig FoU (-0.44), hovedstadsregion (-0.30),
+BNP (-0.16), befolkningstetthet (-0.09) og utdanningsnivå (-0.15). Hos
+oss er de samme korrelasjonene omtrent null eller positive (-0.005,
+0.001, 0.22, 0.31 og 0.16). Dette henger sammen med at
+industrisysselsetting i vårt datasett måler antall sysselsatte og ikke
+andel, slik vi så i den deskriptive statistikken. Store regioner har
+flere industriarbeidere og er ofte tettere befolket og rikere, noe som
+gir positive korrelasjoner der Fitjar finner negative. Samlet sett ser
+dataene ut til å samsvare godt med originalartikkelen, men
+industrisysselsetting er ikke direkte sammenlignbar.
 
 **Oppgave 5**
 
@@ -101,20 +211,50 @@ eu0823 |>
   cor_mat() |>
   pull_lower_triangle(diagonal = TRUE) |>
   flextable() |>
-  autofit()
+  #autofit()
+  fit_to_width(max_width = 5.5)
 ```
 
-Korrelasjonsmatrisen for hele perioden 2008-2023 samsvarer ikke bedre med tabell A.5 i @fitjar2025 enn matrisen for 2009. Det mest tydelige er at korrelasjonene som involverer FoU-variablene, blir mindre like originalen. Korrelasjonen mellom offentlig FoU (pub_RD) og privat FoU (priv_RD) faller fra 0.50 til 0.41, mot 0.52 i artikkelen. Korrelasjonen mellom privat FoU og BNP per innbygger (GDP_log) øker fra 0.28 til 0.34, mot 0.23 hos Fitjar. Noen korrelasjoner kommer likevel nærmere originalen, særlig de som gjelder utdanningsnivå (edu). Utdanningsnivå og hovedstadsregion (Capital) korrelerer nå 0.69 mot 0.70 og utdanningsnivå og BNP korrelerer 0.72 mot 0.69. Industrisysselsetting (Manuf) avviker fortsatt like mye, fordi variabelen måler antall sysselsatte og ikke andel. At 2009-matrisen samsvarer best, er som forventet, siden Fitjars tabell gjelder nettopp 2009. Når vi tar med alle årene, påvirkes korrelasjonene også av endringer over tid, f.eks. at FoU-innsatsen i regionene har utviklet seg ulikt etter 2009. Samlet sett gir altså 2009-utvalget den beste sammenligningen med originalartikkelen.
+Korrelasjonsmatrisen for hele perioden 2008-2023 samsvarer ikke bedre
+med tabell A.5 i @fitjar2025 enn matrisen for 2009. Det mest tydelige er
+at korrelasjonene som involverer FoU-variablene, blir mindre like
+originalen. Korrelasjonen mellom offentlig FoU (pub_RD) og privat FoU
+(priv_RD) faller fra 0.50 til 0.41, mot 0.52 i artikkelen. Korrelasjonen
+mellom privat FoU og BNP per innbygger (GDP_log) øker fra 0.28 til 0.34,
+mot 0.23 hos Fitjar. Noen korrelasjoner kommer likevel nærmere
+originalen, særlig de som gjelder utdanningsnivå (edu). Utdanningsnivå
+og hovedstadsregion (Capital) korrelerer nå 0.69 mot 0.70 og
+utdanningsnivå og BNP korrelerer 0.72 mot 0.69. Industrisysselsetting
+(Manuf) avviker fortsatt like mye, fordi variabelen måler antall
+sysselsatte og ikke andel. At 2009-matrisen samsvarer best, er som
+forventet, siden Fitjars tabell gjelder nettopp 2009. Når vi tar med
+alle årene, påvirkes korrelasjonene også av endringer over tid, f.eks.
+at FoU-innsatsen i regionene har utviklet seg ulikt etter 2009. Samlet
+sett gir altså 2009-utvalget den beste sammenligningen med
+originalartikkelen.
 
 **Oppgave 6**
 
-@fitjar2025 bruker data fra Eurostat for variablene GDP, Manuf og Density. De inngår som forklaringsvariabler i modellen for offentlig FoU-finansiering som andel som regionens BNP.
+@fitjar2025 bruker data fra Eurostat for variablene GDP, Manuf og
+Density. De inngår som forklaringsvariabler i modellen for offentlig
+FoU-finansiering som andel som regionens BNP.
 
-GDP/BNP er forkortelse for bruttonasjonalprodukt og måler regionens økonomiske utvikling. Den er definert som logaritmen til regionens BNP per innbygger som andel av landets BNP per innbygger (*log GDP per capita, share of national average*). Det variabelen viser er altså hvor rik en region er i forhold til landsgjennomsnittet, men ikke i absolutte tall. Regionene over gjennomsnittet får positive verdier, og regioner under får negative verdier.
+GDP/BNP er forkortelse for bruttonasjonalprodukt og måler regionens
+økonomiske utvikling. Den er definert som logaritmen til regionens BNP
+per innbygger som andel av landets BNP per innbygger (*log GDP per
+capita, share of national average*). Det variabelen viser er altså hvor
+rik en region er i forhold til landsgjennomsnittet, men ikke i absolutte
+tall. Regionene over gjennomsnittet får positive verdier, og regioner
+under får negative verdier.
 
-Manus måler regionens næringsstruktur. Den blir definert som andelen av personer i alderen 15-74 år som arbeider innen industri- og produksjonssektoren (NACE-kode B-E), oppgitt i prosent.
+Manuf måler regionens næringsstruktur. Den blir definert som andelen av
+personer i alderen 15-74 år som arbeider innen industri- og
+produksjonssektoren (NACE-kode B-E), oppgitt i prosent.
 
-Density måler graden av urbanisering. Den er definert som logaritmen til antall innbyggere per kvadratkilometer areal (*log population density*). @fitjar2025 tar med denne for å fange opp urbaniseringsfordeler (urbanisation economies).
+Density måler graden av urbanisering. Den er definert som logaritmen til
+antall innbyggere per kvadratkilometer areal (*log population density*).
+@fitjar2025 tar med denne for å fange opp urbaniseringsfordeler
+(urbanisation economies).
 
 **Oppgave 7**
 
@@ -156,31 +296,73 @@ regioner |> filter(is.finite(Density)) |>
   slice_min(Density, n = 5, with_ties = FALSE)
 ```
 
-For å undersøke regionale forskjeller i BNP per innbygger (GDP), industrisysselsetting (Manuf) og befolkningstetthet (Density) har vi funnet de fem NUTS2-regionene med høyest og lavest verdi for hver variabel. Vi har brukt gjennomsnittet for perioden 2008–2023.
+For å undersøke regionale forskjeller i BNP per innbygger (GDP),
+industrisysselsetting (Manuf) og befolkningstetthet (Density) har vi
+funnet de fem NUTS2-regionene med høyest og lavest verdi for hver
+variabel. Vi har brukt gjennomsnittet for perioden 2008–2023.
 
-For BNP per innbygger finner vi de høyeste verdiene i Bratislava, București, Praha, Budapest og Warszawa. Dette er hovedstadsregioner med høy økonomisk aktivitet. De laveste verdiene finner vi i Calabria, Sicilia, Nord-Est i Romania, Severozapaden i Bulgaria og Nord-Ungarn. Dette er regioner med relativt svak økonomisk utvikling.
+For BNP per innbygger finner vi de høyeste verdiene i Bratislava,
+București, Praha, Budapest og Warszawa. Dette er hovedstadsregioner med
+høy økonomisk aktivitet. De laveste verdiene finner vi i Calabria,
+Sicilia, Nord-Est i Romania, Severozapaden i Bulgaria og Nord-Ungarn.
+Dette er regioner med relativt svak økonomisk utvikling.
 
-For industrisysselsetting finner vi de høyeste verdiene i Lombardia, Stuttgart, Cataluña, Veneto og Śląskie, som alle er viktige industriregioner. De laveste verdiene finner vi i Melilla, Ceuta, Ionia Nisia, Voreio Aigaio og Valle d'Aosta. Dette er mindre regioner med begrenset industriell aktivitet.
+For industrisysselsetting finner vi de høyeste verdiene i Lombardia,
+Stuttgart, Cataluña, Veneto og Śląskie, som alle er viktige
+industriregioner. De laveste verdiene finner vi i Melilla, Ceuta, Ionia
+Nisia, Voreio Aigaio og Valle d'Aosta. Dette er mindre regioner med
+begrenset industriell aktivitet.
 
-For befolkningstetthet finner vi de høyeste verdiene i Melilla, Wien, Ceuta, Berlin og Budapest. Dette er tett befolkede byområder. De laveste verdiene finner vi i Övre Norrland, Mellersta Norrland, Pohjois- ja Itä-Suomi, Norra Mellansverige og Länsi-Suomi. Dette er store områder i Sverige og Finland med spredt bosetting.
+For befolkningstetthet finner vi de høyeste verdiene i Melilla, Wien,
+Ceuta, Berlin og Budapest. Dette er tett befolkede byområder. De laveste
+verdiene finner vi i Övre Norrland, Mellersta Norrland, Pohjois- ja
+Itä-Suomi, Norra Mellansverige og Länsi-Suomi. Dette er store områder i
+Sverige og Finland med spredt bosetting.
 
-Samlet sett virker resultatene fornuftige. Hovedstadsregioner har ofte høyt BNP per innbygger, industriregioner har høy industrisysselsetting, og større byområder har høy befolkningstetthet. Industrisysselsettingen måles i absolutte tall, noe som gjør at regionenes størrelse også påvirker resultatene.
+Samlet sett virker resultatene fornuftige. Hovedstadsregioner har ofte
+høyt BNP per innbygger, industriregioner har høy industrisysselsetting,
+og større byområder har høy befolkningstetthet. Industrisysselsettingen
+måles i absolutte tall, noe som gjør at regionenes størrelse også
+påvirker resultatene.
 
 **Oppgave 8**
 
-@fitjar2025 benytter data fra Eurostat for 22 europeiske land og 200 regioner i perioden 2009–2018. Studien dekker dermed 10 år. De fleste regionene er på NUTS2-nivå, mens Belgia, Tyskland og Storbritannia er representert på NUTS1-nivå
+@fitjar2025 benytter data fra Eurostat for 22 europeiske land og 200
+regioner i perioden 2009–2018. Studien dekker dermed 10 år. De fleste
+regionene er på NUTS2-nivå, mens Belgia, Tyskland og Storbritannia er
+representert på NUTS1-nivå
 
 **Oppgave 9**
 
-Vårt datamateriale består av 17 europeiske land og 196 NUTS2-regioner i perioden 2008–2023, altså 16 år og totalt 3136 observasjoner. @fitjar2025 bruker derimot 22 land og 200 regioner i perioden 2009–2018, som tilsvarer 10 år.
+Vårt datamateriale består av 17 europeiske land og 196 NUTS2-regioner i
+perioden 2008–2023, altså 16 år og totalt 3136 observasjoner.
+@fitjar2025 bruker derimot 22 land og 200 regioner i perioden 2009–2018,
+som tilsvarer 10 år.
 
-Den første forskjellen er antall land og regioner. Vårt datasett inneholder 5 færre land og 4 færre regioner enn Fitjars studie. En viktig årsak er at Storbritannia ikke er inkludert i vårt datamateriale, ettersom britiske data har blitt vanskeligere tilgjengelige etter Brexit. Datasettene dekker derfor ikke nøyaktig de samme geografiske områdene.
+Den første forskjellen er antall land og regioner. Vårt datasett
+inneholder 5 færre land og 4 færre regioner enn Fitjars studie. En
+viktig årsak er at Storbritannia ikke er inkludert i vårt datamateriale,
+ettersom britiske data har blitt vanskeligere tilgjengelige etter
+Brexit. Datasettene dekker derfor ikke nøyaktig de samme geografiske
+områdene.
 
-Den andre forskjellen er regioninndelingen. Vårt datasett bruker NUTS2-regioner, mens Fitjar også benytter NUTS1-nivå for Belgia, Tyskland og Storbritannia. NUTS1-regioner dekker større geografiske områder enn NUTS2-regioner. Dette kan påvirke resultatene fordi større regioner kan skjule økonomiske forskjeller mellom mindre områder.
+Den andre forskjellen er regioninndelingen. Vårt datasett bruker
+NUTS2-regioner, mens Fitjar også benytter NUTS1-nivå for Belgia,
+Tyskland og Storbritannia. NUTS1-regioner dekker større geografiske
+områder enn NUTS2-regioner. Dette kan påvirke resultatene fordi større
+regioner kan skjule økonomiske forskjeller mellom mindre områder.
 
-Den tredje forskjellen er tidsperioden. Fitjar undersøker perioden 2009–2018, mens vårt datasett dekker 2008–2023. Vi har dermed seks flere år med observasjoner og inkluderer nyere økonomisk utvikling, blant annet perioden under og etter koronapandemien.
+Den tredje forskjellen er tidsperioden. Fitjar undersøker perioden
+2009–2018, mens vårt datasett dekker 2008–2023. Vi har dermed seks flere
+år med observasjoner og inkluderer nyere økonomisk utvikling, blant
+annet perioden under og etter koronapandemien.
 
-Samlet sett betyr disse forskjellene at våre resultater ikke nødvendigvis vil være identiske med Fitjars. Forskjeller i geografisk dekning, regioninndeling og tidsperiode kan påvirke både FoU-investeringene og de økonomiske sammenhengene vi finner. Derfor må vi ta hensyn til disse forskjellene når vi sammenligner våre analyser med @fitjar2025.
+Samlet sett betyr disse forskjellene at våre resultater ikke
+nødvendigvis vil være identiske med Fitjars. Forskjeller i geografisk
+dekning, regioninndeling og tidsperiode kan påvirke både
+FoU-investeringene og de økonomiske sammenhengene vi finner. Derfor må
+vi ta hensyn til disse forskjellene når vi sammenligner våre analyser
+med @fitjar2025.
 
 **Oppgave 10**
 
@@ -189,7 +371,17 @@ eu0823 <- eu0823 |>
   filter(!geo %in% c("EL42", "EL62", "ES63", "ES64", "RO22"))
 ```
 
-Vi mener det er fornuftig å droppe regionene EL42, EL62, Es63, ES64 og Ro22, fordi de har ekstreme eller lite pålitelige verdier. Ceuta (ES63) og Melilla (ES64) er små spanske byer på nordkysten av Afrika, med ekstrem befolkningstetthet (Density) og FoU-verdier som er konstante fra 2010, noe som tyder på utfylte data. Notio Aigaio (EL42) og Sud-Est (RO22) har privat FoU (priv_RD) på 0.01 i de fleste år. Slike verdier nær null kan gi ekstreme utslag når vi tar logaritmer eller regner vekstrater. Ulempen er at vi fjerner noen av regionene med minst FoU og det kan føre til at vi undervurderer de regionale forkjellene. Vi bør derfor sjekke at resultatene ikke endrer seg vesentlig når regionene er med.
+Vi mener det er fornuftig å droppe regionene EL42, EL62, Es63, ES64 og
+Ro22, fordi de har ekstreme eller lite pålitelige verdier. Ceuta (ES63)
+og Melilla (ES64) er små spanske byer på nordkysten av Afrika, med
+ekstrem befolkningstetthet (Density) og FoU-verdier som er konstante fra
+2010, noe som tyder på utfylte data. Notio Aigaio (EL42) og Sud-Est
+(RO22) har privat FoU (priv_RD) på 0.01 i de fleste år. Slike verdier
+nær null kan gi ekstreme utslag når vi tar logaritmer eller regner
+vekstrater. Ulempen er at vi fjerner noen av regionene med minst FoU og
+det kan føre til at vi undervurderer de regionale forkjellene. Vi bør
+derfor sjekke at resultatene ikke endrer seg vesentlig når regionene er
+med.
 
 **Oppgave 11**
 
@@ -225,18 +417,48 @@ library(modelsummary)
 
 modelsummary(
   list(m1, m2, m3, m4, m5, m6, m7),
+  output = "flextable",
   coef_omit = "country",
   statistic = "({statistic})",
   stars = TRUE,
-  gof_map = c("nobs", "adj.r.squared", "logLik", "F")
-)
+  gof_map = c("nobs", "adj.r.squared", "logLik", "F"),
+  align = paste0("l", paste0(rep("d", 7), collapse = ""))
+) |> 
+  fontsize(size = 9) |> 
+  line_spacing(space = 0.7) |> 
+  padding(padding.left = 1, padding.right = 1, part = "all") |>
+  set_table_properties(layout = "fixed") |>
+  autofit(add_w = 0, part = "all")
 ```
 
-Resultatene våre samsvarer godt med Table 1 i @fitjar2025. Tabellene bruker ulike signifikansnivåer, så vi sammenligner faktiske p-verdier. BNP per innbygger (mLogGDP) følger samme mønster som hos Fitjar: den er positiv og signifikant i modell 1-3, insignifikant når hovedstadregionen (mCapital) tas med og negativ og signifikant når utdanningsnivå (mEdu) kommer inn i modell 7. Hovedstadsregion, utdanningsnivå og befolkningtetthet (mLogDens) har også samme fortegn og signifikans som hos Fitjar. Privat FoU (mLogPrivRD) er positiv, men langt svakere enn hos Fitjar og industrisysselsetting (mManuf) er signifikant. Det siste skyldes trolig at variabelen hos oss måler antall sysselsatte og ikke andel. Som Fitjar tolker vi funnene slik at rike regioner får mer offentlig FoU fordi de ofte er hovedstadregioner med høyt utdanningsnivå og universiteter. Når vi kontrollerer for utdanningsnivå, får rike regioner faktisk mindre offentlig FoU som andel av BNP.
+Resultatene våre i @tbl-mod2 samsvarer godt med Table 1 i @fitjar2025.
+Tabellene bruker ulike signifikansnivåer, så vi sammenligner faktiske
+p-verdier. BNP per innbygger (mLogGDP) følger samme mønster som hos
+Fitjar: den er positiv og signifikant i modell 1-3, insignifikant når
+hovedstadregionen (mCapital) tas med og negativ og signifikant når
+utdanningsnivå (mEdu) kommer inn i modell 7. Hovedstadsregion,
+utdanningsnivå og befolkningtetthet (mLogDens) har også samme fortegn og
+signifikans som hos Fitjar. Privat FoU (mLogPrivRD) er positiv, men
+langt svakere enn hos Fitjar og industrisysselsetting (mManuf) er
+signifikant. Det siste skyldes trolig at variabelen hos oss måler antall
+sysselsatte og ikke andel. Som Fitjar tolker vi funnene slik at rike
+regioner får mer offentlig FoU fordi de ofte er hovedstadregioner med
+høyt utdanningsnivå og universiteter. Når vi kontrollerer for
+utdanningsnivå, får rike regioner faktisk mindre offentlig FoU som andel
+av BNP.
 
 **Oppgave 12**
 
-Residualplottet viser ingen tydelige tegn heteroskedastisitet. Spredningen av residualene ser omtrent lik ut over hele spennet av predikerte verdier og fallet i den røde linjen til høyre skyldes noen få observasjoner. Den støttende regresjonen bekrefter dette: verken predikerte verdier eller predikerte verdier i andre er signifikante og F-testen gir p = 0.32. Vi har derfor ikke grunnlag for å si at modellen har heteroskedastisitet og robuste standardfeil er ikke strengt nødvendig. Siden dette er tverrsnittdata for regioner av svært ulik størrelse, kan det likevel være lurt å bruke robuste standardfeil som en kontroll. Endres ikke signifikansen, styrker det resultatene.
+Residualplottet viser ingen tydelige tegn heteroskedastisitet.
+Spredningen av residualene ser omtrent lik ut over hele spennet av
+predikerte verdier og fallet i den røde linjen til høyre skyldes noen få
+observasjoner. Den støttende regresjonen bekrefter dette: verken
+predikerte verdier eller predikerte verdier i andre er signifikante og
+F-testen gir p = 0.32. Vi har derfor ikke grunnlag for å si at modellen
+har heteroskedastisitet og robuste standardfeil er ikke strengt
+nødvendig. Siden dette er tverrsnittdata for regioner av svært ulik
+størrelse, kan det likevel være lurt å bruke robuste standardfeil som en
+kontroll. Endres ikke signifikansen, styrker det resultatene.
 
 **Oppgave 13**
 
@@ -259,7 +481,11 @@ eu_growth |>
   vtable::st(vars = "mDeltaPubRD")
 ```
 
-Vi beregner den årlige endringen i log offentlig FoU (pub_RD) for hver region med dplyr::lag() og tar gjennomsnittet over 2010-2023. Formelen i oppgaven viser en sum, men siden variabelen skal være et aritmetisk gjennomsnitt, deler vi på antall år (14). Gjennomsnittlig årlig vekst i offentlig FoU som andel av BNP er om lag 0.8 % for de 191 regionene.
+Vi beregner den årlige endringen i log offentlig FoU (pub_RD) for hver
+region med dplyr::lag() og tar gjennomsnittet over 2010-2023. Formelen i
+oppgaven viser en sum, men siden variabelen skal være et aritmetisk
+gjennomsnitt, deler vi på antall år (14). Gjennomsnittlig årlig vekst i
+offentlig FoU som andel av BNP er om lag 0.8 % for de 191 regionene.
 
 **Oppgave 14**
 
@@ -299,7 +525,17 @@ modelsummary::modelsummary(
  
 ```
 
-Resultatene våre samsvarer med table 2 i @fitjar2025. Koeffisienten for offentlig FoU i 2009 (logPubRD_2009) er negativ og signifikant i begge modellene, både hos oss og hos Fitjar. Det tyder på konvergens: regioner med lite offentlig FoU i startåret har hatt raskere vekst etterpå. Hos oss er effekten noe sterkere (-0.011 og -0.016 mot -0.006 og -0.010). Det kan skyldes at vi ser på en lengre periode (2009-2023 mot 2009-2018) og et annet utvalg av land. I begge tabellene blir koeffisienten mer negativ og R\^2 øker når vi kontrollerer for land. Det viser at konvergensen også skjer innenfor land. Konstantleddet er insignifikant hos oss, men positiv og signifikant hos Fitjar. Det spiller liten rolle for tolkningen.
+Resultatene våre samsvarer med table 2 i @fitjar2025. Koeffisienten for
+offentlig FoU i 2009 (logPubRD_2009) er negativ og signifikant i begge
+modellene, både hos oss og hos Fitjar. Det tyder på konvergens: regioner
+med lite offentlig FoU i startåret har hatt raskere vekst etterpå. Hos
+oss er effekten noe sterkere (-0.011 og -0.016 mot -0.006 og -0.010).
+Det kan skyldes at vi ser på en lengre periode (2009-2023 mot 2009-2018)
+og et annet utvalg av land. I begge tabellene blir koeffisienten mer
+negativ og R\^2 øker når vi kontrollerer for land. Det viser at
+konvergensen også skjer innenfor land. Konstantleddet er insignifikant
+hos oss, men positiv og signifikant hos Fitjar. Det spiller liten rolle
+for tolkningen.
 
 **Oppgave 15**
 
@@ -345,7 +581,17 @@ modelsummary::modelsummary(
 
 ```
 
-For privat FoU finner vi også konvergens. Koeffisienten for privat FoU i 2009 (logPrivRD_2009) er negativ og sterkt signifikant i begge modellene (-0.031 uten og -0.018 med landdummyer), i tråd med Table 2 i @fitjar2025 (-0.017 og -0.010). Regioner med lite privat FoU i 2009 har altså hatt raskere vekst frem til 2023. Effekten er sterkere hos oss enn hos fitjar, noe som kan skyldes den lengre perioden og det andre utvalget av land. Som hos Fitjar blir koeffisienten omtrent halvert når vi kontrollerer for land. En stor del av konvergensen skjer altså mellom land, for eksempel ved at Øst-Europa tar igjen Vest-Europa, men den er fortsatt signifikant innenfor land. Konvergensen er sterkere for privat enn for offentlig FoU, både hos oss og hos Fitjar.
+For privat FoU finner vi også konvergens. Koeffisienten for privat FoU i
+2009 (logPrivRD_2009) er negativ og sterkt signifikant i begge modellene
+(-0.031 uten og -0.018 med landdummyer), i tråd med Table 2 i
+@fitjar2025 (-0.017 og -0.010). Regioner med lite privat FoU i 2009 har
+altså hatt raskere vekst frem til 2023. Effekten er sterkere hos oss enn
+hos fitjar, noe som kan skyldes den lengre perioden og det andre
+utvalget av land. Som hos Fitjar blir koeffisienten omtrent halvert når
+vi kontrollerer for land. En stor del av konvergensen skjer altså mellom
+land, for eksempel ved at Øst-Europa tar igjen Vest-Europa, men den er
+fortsatt signifikant innenfor land. Konvergensen er sterkere for privat
+enn for offentlig FoU, både hos oss og hos Fitjar.
 
 **Oppgave 16**
 
@@ -363,9 +609,27 @@ modelsummary::modelsummary(
 )
 ```
 
-Resultatene våre viser det samme som Table 2 i @fitjar2025. Startnivået er negativt og signifikant i alle fire modellene, så det er konvergens både i offentlig og privat FoU: regioner med lite FoU i 2009 har hatt raskere vekst etterpå. Som hos Fitjar er konvergensen sterkete for privat enn for offentlig FoU når vi ikke kontrollerer for land (-0.031 mot -0.011 hos oss, -0.017 mot -0.006 hos Fitjar). Med landdummyer øker R\^2 kraftig i alle modellene, og for privat FoU blir koeffisienten omtrent halvert. Mye av konvergensen i privat FoU skjer altså mellom land, mens konvergensen i offentlig FoU blir sterkere når vi ser innenfor land.
+Resultatene våre viser det samme som Table 2 i @fitjar2025. Startnivået
+er negativt og signifikant i alle fire modellene, så det er konvergens
+både i offentlig og privat FoU: regioner med lite FoU i 2009 har hatt
+raskere vekst etterpå. Som hos Fitjar er konvergensen sterkere for
+privat enn for offentlig FoU når vi ikke kontrollerer for land (-0.031
+mot -0.011 hos oss, -0.017 mot -0.006 hos Fitjar). Med landdummyer øker
+R\^2 kraftig i alle modellene, og for privat FoU blir koeffisienten
+omtrent halvert. Mye av konvergensen i privat FoU skjer altså mellom
+land, mens konvergensen i offentlig FoU blir sterkere når vi ser
+innenfor land.
 
-Det er likevel noen forskjeller. Koeffisientene våre er gjennomgående større enn Fitjars, slik at konvergensen ser ut til å være sterkere i våre data. Det kan skyldes at vi ser på en lengre periode (2009-2023 mot 2009-2018) og at utvalget av land og regioner er et annet, blant annet uten Storbritannia. Startsnivået forklarer også en mye større del av variasjonen i veksten i privat FoU hos oss (R\^2 = 0.52 mot 0.14). Fitjar rapporterer dessuten robuste standardfeil, mens vi bruker vanlige. Siden våre koeffisienter er svært signifikante, endrer dette trolig ikke konklusjonene. Samlet sett bekrefter analysen vår Fitjars hovedfunn om konvergens iFoU mellom europeiske regioner.
+Det er likevel noen forskjeller. Koeffisientene våre er gjennomgående
+større enn Fitjars, slik at konvergensen ser ut til å være sterkere i
+våre data. Det kan skyldes at vi ser på en lengre periode (2009-2023 mot
+2009-2018) og at utvalget av land og regioner er et annet, blant annet
+uten Storbritannia. Startsnivået forklarer også en mye større del av
+variasjonen i veksten i privat FoU hos oss (R\^2 = 0.52 mot 0.14).
+Fitjar rapporterer dessuten robuste standardfeil, mens vi bruker
+vanlige. Siden våre koeffisienter er svært signifikante, endrer dette
+trolig ikke konklusjonene. Samlet sett bekrefter analysen vår Fitjars
+hovedfunn om konvergens iFoU mellom europeiske regioner.
 
 **Oppgave 17**
 
@@ -424,22 +688,57 @@ modelsummary::modelsummary(
     "(4)" = c4,
     "(5)" = c5
   ),
+  output = "flextable",
   coef_omit = "country",
   statistic = "({statistic})",
   stars = TRUE,
-  gof_map = c("nobs", "adj.r.squared", "logLik", "F")
-)
+  gof_map = c("nobs", "adj.r.squared", "logLik", "F"),
+  # Første kolonne venstre-justert, de andre justert på "." (desimaltegnet)
+  align = paste0("l", paste0(rep("d", 5), collapse = ""))
+) |> 
+  line_spacing(space = 0.7) |> 
+  padding(padding.left = 1, padding.right = 1, part = "all") |>
+  set_table_properties(layout = "fixed") |>
+  autofit(add_w = 0, part = "all")
 ```
 
-Interaksjonen mellom offentlig FoU (log_pub_RD) og BNP per innbygger (log_GDP) tester om offentlig FoU påvirker veksten i privat FoU ulikt i fattige og rike regioner. Det henger direkte sammen med Fitjars problemstilling: Hvis offentlig FoU bare gir vekst i privat FoU i rike regioner, kan offentlig finansiering forsterke regionale forskjeller. En negativ interaksjon betyr at offentlig FoU har størst effekt i fattigere regioner og dermed kan bidra til utjevning. En positiv interaksjon betyr det motsatte.
+Interaksjonen mellom offentlig FoU (log_pub_RD) og BNP per innbygger
+(log_GDP) tester om offentlig FoU påvirker veksten i privat FoU ulikt i
+fattige og rike regioner. Det henger direkte sammen med Fitjars
+problemstilling: Hvis offentlig FoU bare gir vekst i privat FoU i rike
+regioner, kan offentlig finansiering forsterke regionale forskjeller. En
+negativ interaksjon betyr at offentlig FoU har størst effekt i fattigere
+regioner og dermed kan bidra til utjevning. En positiv interaksjon betyr
+det motsatte.
 
-Her har jeg brukt mønsteret i Fitjars Table 5 for modell 1–4. Tabellen har ulike signifikansnivåer, så sammenligningen de faktiske p-grensene.
+Her har jeg brukt mønsteret i Fitjars Table 5 for modell 1–4. Tabellen
+har ulike signifikansnivåer, så sammenligningen de faktiske p-grensene.
 
-Hovedfunnet samsvarer med Table 3 i @fitjar2025: Når vi kontrollerer for andre regionale kjennetegn, er det fortsatt konvergens. Startnivået for offentlig FoU er negativt og signifikant for veksten i offentlig FoU, og startnivået for privat FoU er negativt og signifikant for veksten i privat FoU. Som hos Fitjar har offentlig FoU derimot ingen signifikant effekt, og interaksjonen er insignifikant. Vi finner altså at effekten av offentlig FoU på veksten i privat FoU avhenger av regionens inntektsnivå.
+Hovedfunnet samsvarer med Table 3 i @fitjar2025: Når vi kontrollerer for
+andre regionale kjennetegn, er det fortsatt konvergens. Startnivået for
+offentlig FoU er negativt og signifikant for veksten i offentlig FoU, og
+startnivået for privat FoU er negativt og signifikant for veksten i
+privat FoU. Som hos Fitjar har offentlig FoU derimot ingen signifikant
+effekt, og interaksjonen er insignifikant. Vi finner altså at effekten
+av offentlig FoU på veksten i privat FoU avhenger av regionens
+inntektsnivå.
 
-For kontrollvariablene er det flere forskjeller. Hos Fitjar har ikke regioner signifikant lavere vekst i offentlig FoU, mens BNP er insignifikant hos oss. Befolkningstetthet og utdanningsnivå er positive og signifikante for veksten i offentlig FoU hos Fitjar, men ikke hos oss. For privat FoU er BNP positiv og signifikant i alle modellene hos oss, men bare i modell 3 hos Fitjar. Industrisysselsetting er positiv og signifikant for privat FoU hos Fitjar, men insignifikant hos oss, noe som henger sammen med at variabelen vår måles på ulike andre. Hovedstadsregioner er svakt negativ for privat FoU hos oss og insignifikant hos Fitjar.
+For kontrollvariablene er det flere forskjeller. Hos Fitjar har ikke
+regioner signifikant lavere vekst i offentlig FoU, mens BNP er
+ikke-signifikant hos oss. Befolkningstetthet og utdanningsnivå er
+positive og signifikante for veksten i offentlig FoU hos Fitjar, men
+ikke hos oss. For privat FoU er BNP positiv og signifikant i alle
+modellene hos oss, men bare i modell 3 hos Fitjar. Industrisysselsetting
+er positiv og signifikant for privat FoU hos Fitjar, men
+ikke-signifikant hos oss, noe som henger sammen med at variabelen vår
+måles på ulike andre. Hovedstadsregioner er svakt negativ for privat FoU
+hos oss og ikke-signifikant hos Fitjar.
 
-Samlet sett bekrefter vi Fitjars hovedfunn om betinget konvergens, men forskjellene i kontrollvariablene viser at de underliggende sammenhengene ikke er like robuste. Dette kan skyldes den lengre perioden, et annet utvalg av land og forskjeller i hvordan variablene er målt.
+Samlet sett bekrefter vi Fitjars hovedfunn om betinget konvergens, men
+forskjellene i kontrollvariablene viser at de underliggende
+sammenhengene ikke er like robuste. Dette kan skyldes den lengre
+perioden, et annet utvalg av land og forskjeller i hvordan variablene er
+målt.
 
 **Oppgave 18**
 
@@ -453,36 +752,94 @@ lm(sq_res ~ fit + sq_fit) |>
   as_flextable()
 ```
 
-Vi har testet de tre modellene for vekst i privat FoU for heteroskedastisitet med Whites alternative test, der de kvadrerte residualene regresseres på predikerte verdier og predikerte verdier i andre. F-testen gir p-verdier på 0,12, 0,19 og 0,19, så vi kan ikke forkaste nullhypotesen om at variansen er konstant i noen av modellene. Vi beholder derfor antakelsen om homoskedastisitet. Fitjar bruker likevel robuste standardfeil, og det kan vi også gjøre som en kontroll, men vi forventer ikke at det endrer konklusjonene.
+Vi har testet de tre modellene for vekst i privat FoU for
+heteroskedastisitet med Whites alternative test, der de kvadrerte
+residualene regresseres på predikerte verdier og predikerte verdier i
+andre. F-testen gir p-verdier på 0,12, 0,19 og 0,19, så vi kan ikke
+forkaste nullhypotesen om at variansen er konstant i noen av modellene.
+Vi beholder derfor antakelsen om homoskedastisitet. Fitjar bruker
+likevel robuste standardfeil, og det kan vi også gjøre som en kontroll,
+men vi forventer ikke at det endrer konklusjonene.
 
 **Oppgave 19**
 
 ```{r}
+#| label: tbl-cond-conv-robust
+#| tbl-cap: Betinget konvergens med robuste t og F verdier, årlig gjennomsnittlig vekst i FoU 2009–2023.
 modelsummary::modelsummary(
   list("(1)" = c1, "(2)" = c2, "(3)" = c3,
        "(4)" = c4, "(5)" = c5),
+  output = "flextable",
   coef_omit = "country",
   statistic = "({statistic})",
   stars = TRUE,
   vcov = "HC3",
-  gof_map = c("nobs", "adj.r.squared", "logLik", "F")
-)
+  gof_map = c("nobs", "adj.r.squared", "logLik", "F"),
+  align = paste0("l", paste0(rep("d", 5), collapse = ""))
+) |> 
+  line_spacing(space = 0.7) |> 
+  padding(padding.left = 1, padding.right = 1, part = "all") |>
+  set_table_properties(layout = "fixed") |>
+  autofit(add_w = 0, part = "all")
 ```
 
-Vi bytter til robuste standardfeil ved å legge til vcov = "HC3" i modelsummary(). Estimatene er de samme, men standardfeilene og t-verdiene endres. Konklusjonene endres i praksis ikke. Startnivået for offentlig og privat FoU er fortsatt negativt og signifikant, slik at vi fortsatt finner betinget konvergens, og BNP er fortsatt positivt og signifikant for veksten i privat FoU. De eneste endringene er små: Privat FoU i modell 2 går fra svakt signifikant til insignifikant, og noen signifikansnivåer flytter seg ett trinn. Dette stemmer med Whites test i forrige oppgave, som ikke fant tegn til heteroskedastisitet. Valget av standardfeil har derfor liten betydning her, men robuste standardfeil gjør resultatene mer sammenlignbare med Fitjar, som også bruker dem.
+Vi bytter til robuste standardfeil ved å legge til vcov = "HC3" i
+modelsummary(). Fra @tbl-cond-conv-robust ser en at estimatene er de
+samme, men standardfeilene og t-verdiene endres. Konklusjonene endres i
+praksis ikke. Startnivået for offentlig og privat FoU er fortsatt
+negativt og signifikant, slik at vi fortsatt finner betinget konvergens,
+og BNP er fortsatt positivt og signifikant for veksten i privat FoU. De
+eneste endringene er små: Privat FoU i modell 2 går fra svakt
+signifikant til insignifikant, og noen signifikansnivåer flytter seg ett
+trinn. Dette stemmer med Whites test i forrige oppgave, som ikke fant
+tegn til heteroskedastisitet. Valget av standardfeil har derfor liten
+betydning her, men robuste standardfeil gjør resultatene mer
+sammenlignbare med Fitjar, som også bruker dem.
 
 **Oppgave 20**
 
-Det første forskningsspørsmålet handler om hvordan offentlige FoU-investeringer fordeles mellom europeiske regioner. Våre resultater viser at hovedstadsregioner og regioner med høyt utdanningsnivå har mer offentlig FoU. Når vi kontrollerer for disse faktorene, blir sammenhengen mellom BNP og offentlig FoU negativ. Dette samsvarer med Fitjars funn og tyder på at offentlig FoU i stor grad følger eksisterende forskningsmiljøer og kompetanse, fremfor å være direkte rettet mot økonomisk svakere regioner.
+Det første forskningsspørsmålet handler om hvordan offentlige
+FoU-investeringer fordeles mellom europeiske regioner. Våre resultater
+viser at hovedstadsregioner og regioner med høyt utdanningsnivå har mer
+offentlig FoU. Når vi kontrollerer for disse faktorene, blir
+sammenhengen mellom BNP og offentlig FoU negativ. Dette samsvarer med
+Fitjars funn og tyder på at offentlig FoU i stor grad følger
+eksisterende forskningsmiljøer og kompetanse, fremfor å være direkte
+rettet mot økonomisk svakere regioner.
 
-Det andre forskningsspørsmålet handler om hvorvidt offentlige FoU-investeringer bidrar til å redusere regionale forskjeller over tid. Vi finner negativ og signifikant sammenheng mellom startnivået og senere vekst i både offentlig og privat FoU. Konvergensen er sterkest for privat FoU uten kontroll for land. Dette støtter Fitjars hovedfunn om beta-konvergens. Samtidig finner vi ingen tydelig signifikant sammenheng mellom offentlig FoU og veksten i privat FoU. Vi kan derfor ikke konkludere med at offentlige FoU-investeringer bidrar til å redusere forskjellene i privat FoU mellom regionene.
+Det andre forskningsspørsmålet handler om hvorvidt offentlige
+FoU-investeringer bidrar til å redusere regionale forskjeller over tid.
+Vi finner negativ og signifikant sammenheng mellom startnivået og senere
+vekst i både offentlig og privat FoU. Konvergensen er sterkest for
+privat FoU uten kontroll for land. Dette støtter Fitjars hovedfunn om
+beta-konvergens. Samtidig finner vi ingen tydelig signifikant sammenheng
+mellom offentlig FoU og veksten i privat FoU. Vi kan derfor ikke
+konkludere med at offentlige FoU-investeringer bidrar til å redusere
+forskjellene i privat FoU mellom regionene.
 
-Det er likevel noen forskjeller fra Fitjars resultater. Vi finner generelt sterkere konvergens, mens flere kontrollvariabler, blant annet industrisysselsetting og utdanningsnivå, har svakere betydning i våre modeller. Forskjellene kan skyldes at vårt datasett dekker perioden 2008–2023, mens Fitjar undersøker 2009–2018, og at utvalget av land og regioner er forskjellig. Bruk av robuste standardfeil endrer heller ikke hovedkonklusjonene våre.
+Det er likevel noen forskjeller fra Fitjars resultater. Vi finner
+generelt sterkere konvergens, mens flere kontrollvariabler, blant annet
+industrisysselsetting og utdanningsnivå, har svakere betydning i våre
+modeller. Forskjellene kan skyldes at vårt datasett dekker perioden
+2008–2023, mens Fitjar undersøker 2009–2018, og at utvalget av land og
+regioner er forskjellig. Bruk av robuste standardfeil endrer heller ikke
+hovedkonklusjonene våre.
 
-Vi konkluderer derfor med at analysen i stor grad støtter Fitjars funn. Selv om regioner med lave FoU-investeringer opplever raskere vekst, betyr ikke dette nødvendigvis at de samlede regionale forskjellene blir mindre. Våre analyser viser beta-konvergens, men undersøker ikke direkte sigma-konvergens. Vi kan derfor ikke fastslå om den totale ulikheten mellom regionene har blitt redusert. Offentlig FoU-finansiering ser fortsatt ut til å være konsentrert i regioner med sterke forskningsmiljøer, og det er begrenset grunnlag for å si at den bidrar til regional utjevning.
+Vi konkluderer derfor med at analysen i stor grad støtter Fitjars funn.
+Selv om regioner med lave FoU-investeringer opplever raskere vekst,
+betyr ikke dette nødvendigvis at de samlede regionale forskjellene blir
+mindre. Våre analyser viser beta-konvergens, men undersøker ikke direkte
+sigma-konvergens. Vi kan derfor ikke fastslå om den totale ulikheten
+mellom regionene har blitt redusert. Offentlig FoU-finansiering ser
+fortsatt ut til å være konsentrert i regioner med sterke
+forskningsmiljøer, og det er begrenset grunnlag for å si at den bidrar
+til regional utjevning.
 
 **Kunstig intelligens**
 
-KI er i denne oppgaven brukt til veiledning til hvordan å utføre oppgavene. KI typen som er brukt er Claude.
+KI er i denne oppgaven brukt til veiledning til hvordan å utføre
+oppgavene. KI typen som er brukt er Claude.
 
-https://claude.ai/chat/8bb1b847-1800-48c0-a4cc-3d2605faf9cd https://claude.ai/share/9e70576e-6796-4f4c-89c0-410b4201efcd https://claude.ai/share/bc89c446-d2d7-43e0-b09b-f17ac3c6ebb4
+https://claude.ai/chat/8bb1b847-1800-48c0-a4cc-3d2605faf9cd
+https://claude.ai/share/9e70576e-6796-4f4c-89c0-410b4201efcd
+https://claude.ai/share/bc89c446-d2d7-43e0-b09b-f17ac3c6ebb4
