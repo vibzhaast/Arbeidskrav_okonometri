@@ -140,8 +140,8 @@ ekstreme verdier.
 
 **Oppgave 4**
 
-I @lst-corr-mat er vi r-kode for å generere korrelasjonsmatrise for
-2009. Resultatet er vist i @tbl-cor-matrix-2009.
+I @lst-corr-mat er gjengitt r-kode for å generere korrelasjonsmatrise
+for 2009. Resultatet er vist i @tbl-cor-matrix-2009.
 
 ```{r}
 #| lst-label: lst-corr-mat
