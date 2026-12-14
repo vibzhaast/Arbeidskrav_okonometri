@@ -1,0 +1,16 @@
+---
+title: "ag comments"
+format: html
+editor: visual
+---
+
+- Fikset litt på YAML header
+- Viktig å gi chunk-en som laster bibliotekene navnet setup (`#| label setup`) slik at denne blir sjekket hver gang en chunk blir kjørt for å se om det har kommet noen nye bibliotek med nye funksjoner.
+- Under oppgave 4 har jeg vist hvordan en kan kryssreferere til kodelisting siden dette er litt anderledes enn for tabeller og figurer.
+- Dere kan lett tas for drevne økonometrikere, men jeg antar Claude har vært en god medhjelper ;-)
+- Hvis dere virkelig har fått med dere og forstått de vurderingene som blir gjort i oppgaven så har dere lært en del essensielle ting i økonometri.
+- Har prøvd å vise noen triks for å få tabeller til å passe med bredden på brødteksten.
+- Prøvd å legge inn noen kryssreferanser for å vise til resultatene dere har. F.eks til Tabell 5 i deloppgave 11.
+- Mye fin økonometrisk analyse. Noe er nok KIs fortjeneste tenker jeg. Det viktige er at dere studerer analysen gjort og forstår argumentene som blir brukt.
+- Jeg er enig med konklusjonen. Replikeringen støtter Fitjars resultater selv om estimatene tildels er avvikende.
+
